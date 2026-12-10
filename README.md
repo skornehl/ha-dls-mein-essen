@@ -5,6 +5,7 @@
 [![Home Assistant 2026.1+](https://img.shields.io/badge/Home%20Assistant-2026.1%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Checks](https://img.shields.io/github/actions/workflow/status/skornehl/ha-dls-mein-essen/validate.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/skornehl/ha-dls-mein-essen/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/skornehl/ha-dls-mein-essen?style=for-the-badge&color=9333EA)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/skornehl)
 
 Home Assistant custom integration for the [DLS "Mein Essen" school-meal
 portal](https://www.dls-gmbh.biz/mein-essen/). Deliberately a pure,
@@ -78,3 +79,7 @@ same credentials, stop the old bridge, then open the integration and choose
 **Reconfigure** - the default URL is the new bridge
 (`http://6dc2c37d-dls-mein-essen-bridge:8099`). Entities and history stay.
 Finally uninstall the old add-on.
+
+## Support
+
+If this saves you time, you can [buy me a coffee](https://buymeacoffee.com/skornehl).
