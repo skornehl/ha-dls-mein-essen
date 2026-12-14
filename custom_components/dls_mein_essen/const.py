@@ -23,6 +23,11 @@ DEFAULT_BRIDGE_URL = "http://6dc2c37d-dls-mein-essen-bridge:8099"
 DEFAULT_SCAN_INTERVAL_SECONDS = 6 * 60 * 60  # 6h, same reasoning as
 # ha-blauart-kita - the menu doesn't change often enough to poll harder.
 
+# After a failed poll, try again this soon instead of waiting the full
+# interval: a short outage (e.g. the router reconnecting at night) would
+# otherwise leave every day unavailable for up to 6 hours.
+RETRY_INTERVAL_SECONDS = 10 * 60
+
 # How many days ahead to report on - same span as ha-blauart-kita's feed,
 # kept in sync deliberately even though there's no dashboard feed here
 # (just sensors/calendar) - 14 weekdays is a sensible window regardless.

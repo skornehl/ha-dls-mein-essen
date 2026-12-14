@@ -28,6 +28,7 @@ from .const import (
     CONF_BRIDGE_URL,
     DEFAULT_SCAN_INTERVAL_SECONDS,
     DOMAIN,
+    RETRY_INTERVAL_SECONDS,
     FEED_DAYS,
     LUNCH_GROUP_NAME,
     STATUS_IN_CART,
@@ -113,6 +114,20 @@ class DlsCoordinator(DataUpdateCoordinator[dict[date_type, DlsLunchDay]]):
         return sorted(mondays)
 
     async def _async_update_data(self) -> dict[date_type, DlsLunchDay]:
+        """Poll, and after a failure poll again in RETRY_INTERVAL_SECONDS.
+
+        The coordinator schedules the next refresh from update_interval
+        right after this returns or raises, so setting it here is enough.
+        """
+        try:
+            data = await self._async_fetch_days()
+        except Exception:
+            self.update_interval = timedelta(seconds=RETRY_INTERVAL_SECONDS)
+            raise
+        self.update_interval = timedelta(seconds=DEFAULT_SCAN_INTERVAL_SECONDS)
+        return data
+
+    async def _async_fetch_days(self) -> dict[date_type, DlsLunchDay]:
         days: dict[date_type, DlsLunchDay] = {}
         for monday in self._weeks_to_fetch():
             try:
